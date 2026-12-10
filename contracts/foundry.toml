@@ -1,0 +1,33 @@
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.30"
+# Robinhood Chain (Arbitrum Nitro) accepts Cancun opcodes.
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+bytecode_hash = "none"
+cbor_metadata = false
+ast = true
+fs_permissions = [{ access = "read", path = "./test/fixtures" }]
+# Tests sign with src/lib/lms/lms.ts through scripts/lms-ffi.ts. Not used by any deployed code.
+ffi = true
+ignored_warnings_from = ["lib/forge-std"]
+remappings = ["forge-std/=lib/forge-std/src/"]
+
+[fuzz]
+runs = 64
+
+[invariant]
+runs = 32
+depth = 24
+fail_on_revert = false
+
+[rpc_endpoints]
+robinhood = "https://rpc.mainnet.chain.robinhood.com"
+
+[lint]
+lint_on_build = false

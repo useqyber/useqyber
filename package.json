@@ -1,0 +1,43 @@
+{
+  "name": "useqyber",
+  "license": "MIT",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "next build",
+    "start": "next start -p 4961",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "NODE_OPTIONS=--conditions=react-server tsx --test src/lib/*.test.ts src/lib/**/*.test.ts cli/*.test.ts",
+    "vectors:rfc8554": "node scripts/rfc8554-vectors.mjs",
+    "contracts:artifacts": "node scripts/contracts-artifacts.mjs",
+    "verify-deployment": "node scripts/verify-deployment.mjs",
+    "cli": "tsx cli/useqyber.ts"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.5.0",
+    "@walletconnect/ethereum-provider": "^2.25.0",
+    "next": "16.3.5",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "redis": "^6.3.0",
+    "server-only": "^0.0.1",
+    "viem": "2.57.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.5",
+    "sharp": "^0.34.0",
+    "tailwindcss": "^4",
+    "tsx": "^4.20.0",
+    "typescript": "^5"
+  },
+  "bin": {
+    "useqyber": "cli/useqyber.ts"
+  }
+}
