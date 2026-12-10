@@ -88,3 +88,12 @@ test("signatures made by pyhsslms (an independent LMS implementation) verify her
     assert.equal(verify(pub, other, hexToBytes(s.signature)), false);
   }
 });
+
+test("a failed check names the root of the public key it was given, not a registered tree", () => {
+  const { pub, msg, sig } = level(1, 0);
+  const m2 = msg.slice();
+  m2[0] ^= 1;
+  const r = verifyDetailed(pub, m2, sig);
+  assert.equal(r.ok, false);
+  assert.equal(r.ok ? "" : r.reason, "signature does not lead to this public key's root");
+});

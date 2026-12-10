@@ -205,7 +205,7 @@ function interiorHash(I: Uint8Array, nodeNum: number, left: Uint8Array, right: U
   return sha256(concat(I, u32(nodeNum), u16(D_INTR), left, right));
 }
 
-/** The tree root a signature leads to (RFC 8554 algorithm 6a, steps 1–4). Compare it with the registered root. */
+/** The tree root a signature leads to (RFC 8554 algorithm 6a, steps 1–4). Compare it with the public key's root. */
 export function rootFromSignature(pub: LmsPublicKey, message: Uint8Array, sigBytes: Uint8Array): Uint8Array {
   const sig = decodeSignature(sigBytes);
   if (sig.lmsType !== pub.lmsType) throw new Error("LMS type in the signature differs from the public key");
@@ -230,7 +230,7 @@ export function verifyDetailed(pub: LmsPublicKey, message: Uint8Array, sigBytes:
   try {
     q = decodeSignature(sigBytes).q;
     const root = rootFromSignature(pub, message, sigBytes);
-    return equalBytes(root, pub.root) ? { ok: true, q } : { ok: false, reason: "signature does not lead to the registered root", q };
+    return equalBytes(root, pub.root) ? { ok: true, q } : { ok: false, reason: "signature does not lead to this public key's root", q };
   } catch (e) {
     return { ok: false, reason: e instanceof Error ? e.message : String(e), q };
   }

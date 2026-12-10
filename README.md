@@ -60,7 +60,7 @@ What the crypto tests cover:
 
 ### What was checked for this snapshot
 
-10 Dec 2026 (UTC), Node.js 25.8.2, forge 1.5.1: `npm run typecheck` exit 0; `npm test` 41 pass / 0 fail; `next build` 29 routes; `forge test` 37 passed in 5 suites (RFC 8554 known answers 7, cross-implementation 2, registry 13, vault 12, invariants 3 with 32 runs × depth 24) and the fork test passed on Robinhood Chain at block 134,857,627 (registerTree 521,208 gas, vault release 341,946 gas on the fork); the browser test `e2e/useqyber.e2e.mjs` 15 of 15 steps on anvil with chain id 4663. Not run for this snapshot: any transaction on Robinhood Chain mainnet (contracts not deployed).
+10 Dec 2026 (UTC), Node.js 25.8.2, forge 1.5.1: `npm run typecheck` exit 0; `npm test` 41 pass / 0 fail (42 pass / 0 fail on 11 Dec 2026 after one added verifier test, with `next build` again 29 routes); `forge test` 37 passed in 5 suites (RFC 8554 known answers 7, cross-implementation 2, registry 13, vault 12, invariants 3 with 32 runs × depth 24) and the fork test passed on Robinhood Chain at block 134,857,627 (registerTree 521,208 gas, vault release 341,946 gas on the fork); the browser test `e2e/useqyber.e2e.mjs` 15 of 15 steps on anvil with chain id 4663. Not run for this snapshot: any transaction on Robinhood Chain mainnet (contracts not deployed).
 
 ## Look at the site
 
@@ -82,6 +82,8 @@ Open http://localhost:4961. With no configuration the site reads the public Robi
 `QyberRegistry` registers LMS trees (LMS_SHA256_M32_H10 with LMOTS_SHA256_N32_W4: 1,024 indices, 2,508-byte signatures) with a proof-of-possession signature, verifies signatures with the SHA-256 precompile, and records each accepted index with its message hash and L2 block. `verifyAndConsume` never reverts on a bad signature: it returns a status (Ok, Malformed, BadSignature, Replay, ReuseAttempt) so a ReuseAttempt event survives. Every signed message binds the chain id, the registry, the consumer contract, the tree and a payload hash. It has no owner, no admin, no fee and no upgrade, and holds no funds.
 
 `QyberGuardedVault` holds ETH. A release needs the owner's wallet and an LMS signature over the vault, recipient, amount and nonce. A wallet key alone can only start a 30-day public exit that the LMS key can cancel; after 30 days the balance goes to the owner address only. The last free index of a tree is kept for a rotation to a fresh tree. No admin, no fee, no pause, no upgrade.
+
+The vault owner address cannot be changed. Every path out, including the 30-day exit, needs that wallet: lose the wallet and the ETH stays in the vault. If someone else gets the owner wallet, they can start the exit again and again, and each cancel spends one LMS index. Release the funds promptly with the wallet and your LMS key together.
 
 ## Verify a deployment
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { BRAND, CHAIN } from "@/config/brand";
+import { BRAND, CHAIN, SOURCE } from "@/config/brand";
+import { STOLEN_WALLET_NOTE, VAULT_OWNER_WARNING } from "@/config/vault-notes";
 import { HOME_DESCRIPTION, HOME_TITLE, appLd, pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PixelArrow } from "@/components/site/Icons";
@@ -100,6 +101,7 @@ export default function Home() {
                     { c: true, t: "QyberRegistry.check: Ok, index 41 is free" },
                   ]}
                 />
+                <p className="mono mt-3 text-center text-[11px] text-dim">Illustration, not chain data</p>
               </div>
               <div className="p-6 md:p-8">
                 <p className="label">01 Verify</p>
@@ -171,6 +173,7 @@ export default function Home() {
                     { c: true, t: "  funds ............... sent" },
                   ]}
                 />
+                <p className="mono mt-3 text-center text-[11px] text-dim">Illustration, not chain data</p>
               </div>
               <div className="p-6 md:p-8">
                 <p className="label">04 Guard</p>
@@ -199,7 +202,7 @@ export default function Home() {
           {[
             ["Stateful", "Each index may sign once. Your key file stores the next index, and both the site and the CLI read the on-chain map before every signature and move the index forward before the signature is shown. Restoring an old backup cannot move it back."],
             ["Software keys", "Keys are made in your browser or the CLI, not in a hardware module. NIST SP 800-208 recommends hardware modules for production keys; hardware-module import is planned, not built."],
-            ["Wallet plus LMS", "The vault needs your wallet and your LMS key for every payout. A wallet key alone can only start a 30-day public exit that your LMS key can cancel. Lose the LMS key and the exit is your way out."],
+            ["Wallet plus LMS", `The vault needs your wallet and your LMS key for every payout. A wallet key alone can only start a 30-day public exit that your LMS key can cancel. Lose the LMS key and the exit is your way out. ${VAULT_OWNER_WARNING} ${STOLEN_WALLET_NOTE}`],
           ].map(([h, t]) => (
             <div key={h} className="p-6 md:p-8">
               <h3 className="h3">{h}</h3>
@@ -232,7 +235,7 @@ export default function Home() {
           <div>
             <h2 className="h2">Sign from the terminal.</h2>
             <p className="mt-3 text-[16px] leading-[25px]">
-              The CLI ships in the source repository. It checks the RFC 8554 test vectors before anything else.
+              The CLI (<code>npm run cli</code>) is part of {SOURCE.where}. It checks the RFC 8554 test vectors before anything else.
             </p>
             <Link href="/docs#cli" className="btn ghost mt-6" style={{ borderColor: "var(--acc-ink)", color: "var(--acc-ink)" }}>
               CLI docs <PixelArrow />

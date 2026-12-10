@@ -3,7 +3,7 @@ import { pageMeta } from "@/lib/seo";
 import { PageHead } from "@/components/site/PageHead";
 import { RecentEvents } from "@/components/qyber/Lists";
 import { GasTable } from "@/components/qyber/GasTable";
-import { CHAIN, explorerAddress, explorerTx } from "@/config/brand";
+import { CHAIN, SOURCE, explorerAddress, explorerTx } from "@/config/brand";
 import { CONTRACTS, deployed } from "@/config/contracts";
 import { CHECKED } from "@/config/evidence";
 
@@ -17,7 +17,7 @@ export default function EvidencePage() {
       <section className="band frame py-12">
         <h2 className="h2">Contracts</h2>
         <table className="tbl mt-6">
-          <thead><tr><th style={{ width: 200 }}>Contract</th><th>Address</th><th style={{ width: 200 }}>Deployed in</th></tr></thead>
+          <thead><tr><th className="w-[34%] md:w-[200px]">Contract</th><th>Address</th><th className="w-[26%] md:w-[200px]">Deployed in</th></tr></thead>
           <tbody>
             {[
               ["QyberRegistry", CONTRACTS.registry, CONTRACTS.registryTx, CONTRACTS.registryBlock],
@@ -46,7 +46,7 @@ export default function EvidencePage() {
       </section>
       <section className="band frame py-12">
         <h2 className="h2">Tests behind the code</h2>
-        <p className="small mt-2">Run on {CHECKED.date} for this snapshot. Commands in the source repository&rsquo;s README.</p>
+        <p className="small mt-2">Run on {CHECKED.date} for this snapshot. {SOURCE.published ? "Commands are in the README of the public source repository." : "Commands are in the project README; the public repository will be linked when it is published."}</p>
         <div className="boxes c3 mt-6">
           <div className="p-6"><p className="label">Foundry</p><p className="h2 mt-2">{CHECKED.forge.passed}</p><p className="small">tests passed in {CHECKED.forge.files} files, plus {CHECKED.forge.fork} on a fork of {CHAIN.name}</p></div>
           <div className="p-6"><p className="label">TypeScript</p><p className="h2 mt-2">{CHECKED.npm.passed}</p><p className="small">unit tests passed (lms.ts, key files, state, CLI, relay, rate limits)</p></div>

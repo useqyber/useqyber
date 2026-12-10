@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BRAND, CHAIN, hasGithub } from "@/config/brand";
+import { BRAND, CHAIN, SOURCE, hasGithub } from "@/config/brand";
 import { Wordmark } from "@/components/site/Mark";
 import { CaBox } from "@/components/site/CaCopy";
 
@@ -55,9 +55,19 @@ export function SiteFooter() {
       </div>
       <div className="frame flex flex-wrap justify-between gap-3 border-t border-line py-6 text-[12.5px] text-dim">
         <span>
-          {BRAND.name} on {CHAIN.name} (chain {CHAIN.id}). Open-source software with no admin key. Not affiliated with Robinhood.
+          {BRAND.name} on {CHAIN.name} (chain {CHAIN.id}). {SOURCE.line} Not affiliated with Robinhood.
         </span>
-        <span>Signatures: LMS, RFC 8554 / NIST SP 800-208. Security reports: {BRAND.securityEmail}</span>
+        <span>
+          Signatures: LMS, RFC 8554 / NIST SP 800-208.
+          {hasGithub ? (
+            <>
+              {" "}Security reports:{" "}
+              <a className="link" href={`${BRAND.github}/security`} target="_blank" rel="noreferrer">
+                privately on GitHub (Security tab)
+              </a>
+            </>
+          ) : null}
+        </span>
       </div>
     </footer>
   );

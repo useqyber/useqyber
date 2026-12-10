@@ -41,13 +41,20 @@ export const BRAND = {
   xHandle: X_HANDLE ? `@${X_HANDLE}` : "",
   // Public source repository (MIT). Empty until the owner creates it: hidden everywhere.
   github: "",
-  /** Private security reports when the repository's Security tab is not available. */
-  securityEmail: `security@${DOMAIN}`,
   ca: CA,
 } as const;
 
 /** True once BRAND.github points at an actual repository, not the bare host. */
 export const hasGithub = /^https:\/\/github\.com\/[^/]+\/[^/]+/.test(BRAND.github);
+
+/** Where the source and the CLI live, in words: a link only once the public repository exists. */
+export const SOURCE = hasGithub
+  ? { published: true, line: "Open-source software (MIT) with no admin key.", where: "the public source repository" }
+  : {
+      published: false,
+      line: "Software with no admin key. The source will be linked here when the public repository is published.",
+      where: "the source code (the public repository will be linked when it is published)",
+    };
 
 // Public endpoints are the default. An operator can point the site at a private RPC with ROBINHOOD_RPC_URL
 // (server) / NEXT_PUBLIC_ROBINHOOD_RPC_URL (browser). Both are optional.

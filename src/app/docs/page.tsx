@@ -1,9 +1,10 @@
+import { STOLEN_WALLET_NOTE, VAULT_OWNER_WARNING } from "@/config/vault-notes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { PageHead } from "@/components/site/PageHead";
 import { StickyTabs } from "@/components/qyber/StickyTabs";
-import { CHAIN } from "@/config/brand";
+import { BRAND, CHAIN, SOURCE } from "@/config/brand";
 
 export const metadata: Metadata = pageMeta({
   path: "/docs",
@@ -81,7 +82,9 @@ if (st != QyberRegistry.Status.Ok) return false; // keep the ReuseAttempt event:
               <li><code>release(vaultId, to, amount, sig)</code>: owner wallet plus an LMS signature over the release payload. A reuse attempt emits Refused and moves nothing.</li>
               <li><code>rotateTree(vaultId, newTreeId, sig)</code>: moves the vault to a fresh tree owned by the same wallet. The last free index of a tree is kept for this; releases and exit cancels need at least two free.</li>
               <li><code>startExit</code> (owner wallet only) starts a public 30-day countdown; <code>cancelExit(vaultId, sig)</code> with any valid LMS signature from the vault&rsquo;s tree stops it; <code>finishExit</code> after 30 days sends the whole balance to the owner address only. A wallet key alone can only start a 30-day public exit that your LMS key can cancel.</li>
-              <li>The 30-day exit is the default chosen by the project lead while the owner confirms the funds path; it can change before deployment.</li>
+              <li>The vault&rsquo;s funds path is this by design: a payout needs the owner wallet and an LMS signature; the owner wallet alone can only start the 30-day exit, and a valid LMS signature from the vault&rsquo;s tree cancels it.</li>
+              <li><strong>Owner wallet.</strong> {VAULT_OWNER_WARNING}</li>
+              <li><strong>Stolen wallet.</strong> {STOLEN_WALLET_NOTE}</li>
             </ul>
 
             <h2 id="state" className="h2 scroll-mt-24">State: the rule you must not break</h2>
@@ -95,7 +98,7 @@ if (st != QyberRegistry.Status.Ok) return false; // keep the ReuseAttempt event:
             <p>Keys are made in a browser or the CLI, not in a hardware module. NIST SP 800-208 recommends hardware modules for production keys. Hardware-module import is on the <Link href="/roadmap">roadmap</Link>, not built.</p>
 
             <h2 id="cli" className="h2 scroll-mt-24">CLI</h2>
-            <p>The <code>useqyber</code> command is in the source repository (<code>cli/useqyber.ts</code>, Node 20+). It never sends a transaction: it prints calldata for your wallet.</p>
+            <p>The <code>useqyber</code> command is in {SOURCE.where} (<code>cli/useqyber.ts</code>, Node 20+){SOURCE.published ? <>: <a className="link" href={BRAND.github} target="_blank" rel="noreferrer">{BRAND.github}</a></> : null}. It never sends a transaction: it prints calldata for your wallet.</p>
             <Code>{`npm run cli -- selftest                                   # RFC 8554 test vectors + round trip
 npm run cli -- keygen --out tree.json --label ops         # encrypted key file (PBKDF2 + AES-256-GCM)
 npm run cli -- info --key tree.json                       # public key, next index

@@ -1,5 +1,6 @@
 import { BRAND, CHAIN, TOKEN, hasGithub } from "@/config/brand";
 import { CONTRACTS, deployed } from "@/config/contracts";
+import { STOLEN_WALLET_NOTE, VAULT_OWNER_WARNING } from "@/config/vault-notes";
 
 export const dynamic = "force-static";
 
@@ -15,6 +16,7 @@ export function GET() {
     `Check a signature (no wallet): ${BRAND.url}/verify`,
     `Trees: ${BRAND.url}/trees and ${BRAND.url}/tree/<id> (1,024-index map, uses, refused reuse attempts)`,
     `Vaults: ${BRAND.url}/vault and ${BRAND.url}/vault/<id>`,
+    `Vault owner wallet: ${VAULT_OWNER_WARNING} ${STOLEN_WALLET_NOTE}`,
     `Keys (browser key manager): ${BRAND.url}/keys`,
     `Docs, CLI: ${BRAND.url}/docs`,
     `Evidence (real transactions): ${BRAND.url}/evidence`,
