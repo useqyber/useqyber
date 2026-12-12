@@ -8,9 +8,9 @@ const CA: string = "TBA";
 /**
  * True once the domain points at this deployment. While false, the production *.vercel.app host is served as is (kept
  * out of search with noindex) instead of redirecting to a domain that does not serve the site.
- * 10 Dec 2026: useqyber.xyz was bought by the owner, but DNS-over-HTTPS still answers NXDOMAIN, so false.
+ * 12 Dec 2026: useqyber.xyz serves this site (self-hosted on Coolify behind Cloudflare, /api/health ok), so true.
  */
-export const DOMAIN_LIVE = false;
+export const DOMAIN_LIVE = true;
 
 export const isAddress = (v: string): v is `0x${string}` => /^0x[0-9a-fA-F]{40}$/.test(v);
 
@@ -19,8 +19,8 @@ const SLUG = "useqyber";
 /** Shown upper case everywhere. The only place the ticker is written. */
 const TICKER = "QBER";
 const DOMAIN = "useqyber.xyz";
-/** X account of the project. Empty until the owner names one: no X link, no twitter:site, no sameAs. */
-const X_HANDLE: string = "";
+/** X account of the project (owner, 12 Dec 2026). Empty would hide the X link, twitter:site and sameAs. */
+const X_HANDLE: string = "useqyber";
 
 export const BRAND = {
   name: NAME,
@@ -39,8 +39,8 @@ export const BRAND = {
   x: X_HANDLE ? `https://x.com/${X_HANDLE}` : "",
   hasX: X_HANDLE.length > 0,
   xHandle: X_HANDLE ? `@${X_HANDLE}` : "",
-  // Public source repository (MIT). Empty until the owner creates it: hidden everywhere.
-  github: "",
+  // Public source repository (MIT), created by the owner on 12 Dec 2026. Empty would hide it everywhere.
+  github: "https://github.com/useqyber/useqyber",
   ca: CA,
 } as const;
 

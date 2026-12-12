@@ -10,6 +10,8 @@ import { CHAIN, explorerTx, shortAddress } from "@/config/brand";
 import { deployed } from "@/config/contracts";
 import { PixelArrow } from "@/components/site/Icons";
 import { explain } from "@/lib/client";
+import { proofButtonLabel } from "@/lib/qyber/proof-label";
+import { announceRecorded, useRecorded } from "@/components/qyber/useRecorded";
 
 /*
  * The one-click proof (no wallet). Loads the newest signature QyberRegistry recorded, checks it twice (in this browser with
@@ -48,6 +50,7 @@ export function ProofCheck() {
   const [latest, setLatest] = useState<Latest | null>(null);
   const [replay, setReplay] = useState<{ text: string; ok: boolean } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const recorded = useRecorded();
 
   const push = (s: Step) => setSteps((x) => [...x, s]);
 
@@ -61,6 +64,7 @@ export function ProofCheck() {
       const body = (await res.json().catch(() => null)) as (Latest & { error?: string }) | null;
       if (!res.ok || !body) throw new Error(body?.error ?? "The chain could not be read.");
       setLatest(body);
+      announceRecorded(body.found);
       if (!body.found) {
         push({ text: body.deployed ? "No consumed signature on chain yet." : "The contracts are not deployed yet, so there is no consumed signature on chain yet.", ok: null });
         await vectorsCheck(body.deployed);
@@ -127,7 +131,7 @@ export function ProofCheck() {
     <div className="card gridfield p-5 md:p-8" data-testid="proof">
       <div className="flex flex-wrap gap-3">
         <button type="button" className="btn" onClick={run} disabled={busy} data-testid="proof-run">
-          {busy && !latest ? "Checking…" : "Check a real signature"} <PixelArrow />
+          {busy && !latest ? "Checking…" : proofButtonLabel(recorded)} <PixelArrow />
         </button>
         <button type="button" className="btn ghost" onClick={doReplay} disabled={busy || !latest?.found} data-testid="proof-replay" title={latest?.found ? "" : "Needs a recorded signature"}>
           Replay it <PixelArrow />

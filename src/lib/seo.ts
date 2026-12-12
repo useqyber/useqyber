@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { BRAND, CHAIN, hasGithub } from "@/config/brand";
+import { deployed } from "@/config/contracts";
 
 /** Share image version: sha256 prefix of src/app/opengraph-image.jpg (bump when the file changes). */
-export const OG_V = "fe3a39b1";
+export const OG_V = "f8d73ca6";
 export const OG_ALT = `${BRAND.name}: LMS signatures checked inside the EVM on Robinhood Chain, each one-time index recorded on chain.`;
 
 export const HOME_TITLE = `${BRAND.name} | ${BRAND.slogan.replace(/\.$/, "")}`;
-export const HOME_DESCRIPTION = `LMS hash-based signatures (RFC 8554, NIST SP 800-208) verified inside the EVM on ${BRAND.chainName}. Every one-time index the contract accepts is recorded on chain and a second use is refused. Check a real signature in your browser and against the contract, no wallet needed.`;
+export const HOME_DESCRIPTION = `LMS hash-based signatures (RFC 8554, NIST SP 800-208) verified inside the EVM on ${BRAND.chainName}. Every one-time index the contract accepts is recorded on chain and a second use is refused. ${deployed() ? "Check a real signature in your browser and against the contract" : "Check the RFC 8554 test signatures in your browser"}, no wallet needed.`;
 
 /**
  * Per-route metadata in one shape: a unique title, a description written for

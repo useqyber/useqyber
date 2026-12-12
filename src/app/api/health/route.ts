@@ -25,7 +25,7 @@ export async function GET(request: Request) {
       ok: chainId === CHAIN.id,
       chainId,
       expectedChainId: CHAIN.id,
-      commit: process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.NEXT_PUBLIC_COMMIT ?? null,
+      commit: process.env.VERCEL_GIT_COMMIT_SHA || process.env.SOURCE_COMMIT || process.env.NEXT_PUBLIC_COMMIT || null,
       proof: "/api/proof",
     },
     10,

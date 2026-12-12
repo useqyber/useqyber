@@ -6,4 +6,4 @@ export const VAULT_OWNER_WARNING =
 
 /** startExit is wallet-only and cancelExit spends one LMS index each time. */
 export const STOLEN_WALLET_NOTE =
-  "If someone else gets the owner wallet, they can start the exit again and again, and each cancel spends one LMS index. Release the funds promptly with the wallet and your LMS key together.";
+  "If the owner wallet is stolen, release all the funds right away with the wallet and your LMS key together: the thief can start the exit again and again, and each cancel spends one LMS index.";

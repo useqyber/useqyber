@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { BRAND, CHAIN, SOURCE } from "@/config/brand";
+import { deployed } from "@/config/contracts";
 import { STOLEN_WALLET_NOTE, VAULT_OWNER_WARNING } from "@/config/vault-notes";
 import { HOME_DESCRIPTION, HOME_TITLE, appLd, pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/site/JsonLd";
@@ -8,6 +9,7 @@ import { PixelArrow } from "@/components/site/Icons";
 import { HeroField, IndexMap } from "@/components/qyber/IndexMap";
 import { LiveStrip } from "@/components/qyber/LiveStrip";
 import { ProofCheck } from "@/components/qyber/ProofCheck";
+import { ProofLabel } from "@/components/qyber/ProofLabel";
 import { StickyTabs } from "@/components/qyber/StickyTabs";
 import { Terminal } from "@/components/qyber/Terminal";
 
@@ -42,7 +44,7 @@ export default function Home() {
           </p>
           <div className="mt-9 flex flex-wrap gap-3" data-reveal>
             <a href="#proof" className="btn">
-              Check a real signature <PixelArrow />
+              <ProofLabel part="button" /> <PixelArrow />
             </a>
             <Link href="/docs" className="btn ghost">
               Read how it works <PixelArrow />
@@ -60,7 +62,7 @@ export default function Home() {
           <div data-reveal>
             <p className="kicker">One click, no wallet</p>
             <h2 className="h2 mt-4">
-              Check a real signature. <span className="grey">Then try to use it twice.</span>
+              <ProofLabel part="button" />. <span className="grey"><ProofLabel part="heading-tail" /></span>
             </h2>
             <p className="lead mt-5">
               The button loads the newest signature the registry recorded, verifies it in this browser with our RFC 8554 code, and asks the
@@ -217,10 +219,10 @@ export default function Home() {
         <h2 id="where" className="h2 mt-4">Four places, one algorithm.</h2>
         <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4" data-stagger>
           {[
-            ["EVM", "QyberRegistry (Solidity) verifies and records. No owner, no admin, no fee, no upgrade."],
+            ["EVM", `QyberRegistry (Solidity) verifies and records${deployed() ? "" : " once deployed"}. No owner, no admin, no fee, no upgrade.`],
             ["Browser", "lms.ts verifies, makes keys in a Web Worker and keeps them encrypted (AES-GCM, passphrase) in IndexedDB."],
             ["CLI", "The useqyber command signs with the same key file format and refuses to sign when the chain is ahead of it."],
-            ["Server", "Reads only: event scans and contract reads through the official RPC. It never sees a key."],
+            ["Server", `Reads only: event scans and contract reads through the official RPC${deployed() ? "" : " once deployed"}. It never sees a key.`],
           ].map(([h, t]) => (
             <div key={h} className="card pad">
               <p className="label">{h}</p>

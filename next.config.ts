@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   // cards are in the first HTML any crawler or link previewer reads.
   htmlLimitedBots: /.*/,
   // Lets a second build (local end-to-end tests) live next to the production one.
+  // Self-contained server for the Docker image (Coolify); Vercel ignores it.
+  output: "standalone",
   distDir: process.env.NEXT_DIST_DIR || ".next",
   async headers() {
     return [

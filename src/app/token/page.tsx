@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { PageHead } from "@/components/site/PageHead";
 import { CaBox } from "@/components/site/CaCopy";
+import { Mark } from "@/components/site/Mark";
 import { BRAND, TOKEN, chartUrl } from "@/config/brand";
 
 export const metadata: Metadata = pageMeta({ path: "/token", title: `${BRAND.symbol}, the useQyber token | useQyber`, description: `${BRAND.symbol} is the useQyber token on Robinhood Chain. Address: ${TOKEN.isLive ? BRAND.ca : "TBA"}. useQyber does not need it to verify signatures.` });
@@ -10,7 +11,13 @@ export default function TokenPage() {
   const chart = chartUrl(BRAND.ca);
   return (
     <>
-      <PageHead kicker="Token" title={`${BRAND.symbol}, the ${BRAND.name} token.`} grey="Not needed to use the product." />
+      <PageHead kicker="Token" title={`${BRAND.symbol}, the ${BRAND.name} token.`} grey="Not needed to use the product.">
+        <p className="mt-6 inline-flex items-center gap-3 border border-line px-3 py-2 font-mono text-[13px]" data-testid="token-mark">
+          <Mark size={28} />
+          <span>{BRAND.symbol}</span>
+          <span className="text-dim">{BRAND.chainName}</span>
+        </p>
+      </PageHead>
       <section className="band frame grid grid-cols-1 gap-10 py-12 lg:grid-cols-2">
         <div>
           <p className="label">Contract address</p>

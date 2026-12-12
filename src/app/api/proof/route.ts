@@ -42,7 +42,7 @@ export async function GET(request: Request) {
       counters: o && o.deployed ? { trees: o.trees, indicesRecorded: o.indicesRecorded, reuseAttempts: o.reuseAttempts, vaults: o.vaults, weiHeld: o.weiHeld, eventScan: o.scan } : null,
       signatures: { scheme: `${LMS_SET.lms} with ${LMS_SET.ots} (RFC 8554, NIST SP 800-208)`, verifiedIn: "the EVM, in QyberRegistry, with the SHA-256 precompile", stateful: true },
       token: { symbol: BRAND.symbol, address: TOKEN.isLive ? BRAND.ca : null, status: TOKEN.isLive ? "live" : "TBA" },
-      commit: process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.NEXT_PUBLIC_COMMIT ?? null,
+      commit: process.env.VERCEL_GIT_COMMIT_SHA || process.env.SOURCE_COMMIT || process.env.NEXT_PUBLIC_COMMIT || null,
       readAt: Date.now(),
     },
     10,
