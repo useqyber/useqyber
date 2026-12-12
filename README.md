@@ -9,7 +9,7 @@ Leighton-Micali signatures (LMS, RFC 8554) rest only on the hash function (SHA-2
 This repository is the working code behind https://useqyber.xyz. The project's only X account is https://x.com/useqyber, and its only source repository is https://github.com/useqyber/useqyber.
 
 - **What runs today.** LMS verification in Solidity (`QyberRegistry`) and in TypeScript (`src/lib/lms/lms.ts`), a browser key manager (keys made in a Web Worker, encrypted with a passphrase, kept in IndexedDB), the `useqyber` CLI with the same key file format, and the vault (`QyberGuardedVault`). The whole flow passes on a local chain with chain id 4663 in a real browser.
-- **Contracts are not deployed yet.** Until they are, the site says "not deployed yet" wherever a chain number would be, and the one-click check on the home page runs the RFC 8554 test vectors in your browser instead of a recorded signature.
+- **Contracts are live on Robinhood Chain (chain id 4663) since 12 Dec 2026**, with their source verified on the explorer (see Contracts). Until the first signature is recorded on chain, the one-click check on the home page runs the RFC 8554 test vectors in your browser instead of a recorded signature.
 - **Live data.** Every number on the site is read from Robinhood Chain (contract counters and events through the official RPC, Chainlink ETH/USD for fees). Nothing is estimated or filled in.
 - **Planned, not built.** HSS (hierarchical LMS), import of keys held in a hardware module, and XMSS. They are listed on `/roadmap` as planned.
 - **What nothing here claims.** Keys made in a browser or a CLI are software keys; NIST SP 800-208 recommends hardware modules for production keys. An index used off chain and never recorded is invisible to the registry. There is no promised value for $QBER.
@@ -18,7 +18,7 @@ This repository is the working code behind https://useqyber.xyz. The project's o
 
 | Path | What it is |
 |---|---|
-| `src/app/` | Pages and API routes (Next.js App Router). `/deploy` answers only on localhost. |
+| `src/app/` | Pages and API routes (Next.js App Router). |
 | `src/components/` | Interface components: the signature check, key manager, index map, vault, wallet dialog. |
 | `src/config/` | `brand.ts` (name, ticker, token address, links), `deployment.json` (contract addresses, read by the site and the CLI), `contracts.ts`. |
 | `src/lib/lms/` | `lms.ts` (RFC 8554 sign and verify), `keyfile.ts` (encrypted key file), `state.ts` (index rules), the RFC 8554 test vectors. |
@@ -60,7 +60,7 @@ What the crypto tests cover:
 
 ### What was checked for this snapshot
 
-10 Dec 2026 (UTC), Node.js 25.8.2, forge 1.5.1: `npm run typecheck` exit 0; `npm test` 41 pass / 0 fail (42 pass / 0 fail on 11 Dec 2026 after one added verifier test, with `next build` again 29 routes; 44 pass / 0 fail on 12 Dec 2026 after two added label tests, with `forge test` again 37 passed and the contract artifacts matching the forge build; 46 pass / 0 fail later on 12 Dec 2026 after two added brand-link tests, with `next build` again); `forge test` 37 passed in 5 suites (RFC 8554 known answers 7, cross-implementation 2, registry 13, vault 12, invariants 3 with 32 runs × depth 24) and the fork test passed on Robinhood Chain at block 134,857,627 (registerTree 521,208 gas, vault release 341,946 gas on the fork); the browser test `e2e/useqyber.e2e.mjs` 15 of 15 steps on anvil with chain id 4663. Not run for this snapshot: any transaction on Robinhood Chain mainnet (contracts not deployed).
+10 Dec 2026 (UTC), Node.js 25.8.2, forge 1.5.1: `npm run typecheck` exit 0; `npm test` 41 pass / 0 fail (42 pass / 0 fail on 11 Dec 2026 after one added verifier test, with `next build` again 29 routes; 44 pass / 0 fail on 12 Dec 2026 after two added label tests, with `forge test` again 37 passed and the contract artifacts matching the forge build; 46 pass / 0 fail later on 12 Dec 2026 after two added brand-link tests, with `next build` again); `forge test` 37 passed in 5 suites (RFC 8554 known answers 7, cross-implementation 2, registry 13, vault 12, invariants 3 with 32 runs × depth 24) and the fork test passed on Robinhood Chain at block 134,857,627 (registerTree 521,208 gas, vault release 341,946 gas on the fork); the browser test `e2e/useqyber.e2e.mjs` 15 of 15 steps on anvil with chain id 4663. On 12 Dec 2026 both contracts were deployed on Robinhood Chain (QyberRegistry block 136,025,440, 1,797,414 gas; QyberGuardedVault block 136,025,515, 1,233,717 gas; the same gas as on anvil), `npm run verify-deployment` printed PASS for all five checks against the official RPC (chain id, both runtime codes equal the build, the vault's registry, the H10/W4 parameters), both contracts are source-verified on robinhoodchain.blockscout.com and as an exact match on Sourcify, and after the change `npm run typecheck` exit 0, `npm test` 46 pass / 0 fail, `forge test` 38 passed (the 37 above plus the fork test, which returns early without a fork RPC) and `next build` OK. Not run for this snapshot: any transaction on mainnet besides the two deployments (no tree registered, no signature recorded, no vault opened yet).
 
 ## Look at the site
 
@@ -70,14 +70,16 @@ npm run build
 npm start
 ```
 
-Open http://localhost:4961. With no configuration the site reads the public Robinhood Chain RPC, the key manager and the RFC 8554 checks work, and chain-backed pages say "not deployed yet" until `src/config/deployment.json` has addresses. `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` (a WalletConnect Cloud project id, 32 hex characters) turns on phone wallets; without it the wallet dialog says "Not configured on this site yet".
+Open http://localhost:4961. With no configuration the site reads the public Robinhood Chain RPC, the key manager and the RFC 8554 checks work, and chain-backed pages read the contracts listed in `src/config/deployment.json` (a fork with that file emptied says "not deployed yet"). `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` (a WalletConnect Cloud project id, 32 hex characters) turns on phone wallets; without it the wallet dialog says "Not configured on this site yet".
 
 ## Contracts
 
 | Contract | Address | Explorer |
 |---|---|---|
-| QyberRegistry | not deployed yet | — |
-| QyberGuardedVault | not deployed yet | — |
+| QyberRegistry | `0xec7517cabefc19c411840b15dc1549bbdf02a31a` | [Blockscout](https://robinhoodchain.blockscout.com/address/0xec7517cabefc19c411840b15dc1549bbdf02a31a?tab=contract) (verified) |
+| QyberGuardedVault | `0x8aa60c82dbe6c57a641bdc342ebb37efc8093b03` | [Blockscout](https://robinhoodchain.blockscout.com/address/0x8aa60c82dbe6c57a641bdc342ebb37efc8093b03?tab=contract) (verified) |
+
+Deployed on 12 Dec 2026: QyberRegistry in block 136,025,440 (tx `0x9a1400cc196be8dfa1dc78b6906a13f7a5a97df5e06fee72e8d7a86ce6720f2d`), QyberGuardedVault in block 136,025,515 (tx `0x1b3233b002129dc6f258347da5d29ce7b699604e42c233fb6fe65d95f738727a`, constructor argument: the registry above). The deploying account only paid gas; neither contract gives it any right.
 
 `QyberRegistry` registers LMS trees (LMS_SHA256_M32_H10 with LMOTS_SHA256_N32_W4: 1,024 indices, 2,508-byte signatures) with a proof-of-possession signature, verifies signatures with the SHA-256 precompile, and records each accepted index with its message hash and L2 block. `verifyAndConsume` never reverts on a bad signature: it returns a status (Ok, Malformed, BadSignature, Replay, ReuseAttempt) so a ReuseAttempt event survives. Every signed message binds the chain id, the registry, the consumer contract, the tree and a payload hash. It has no owner, no admin, no fee and no upgrade, and holds no funds.
 

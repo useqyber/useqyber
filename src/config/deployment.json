@@ -1,9 +1,9 @@
 {
   "chainId": 4663,
-  "registry": "",
-  "vault": "",
-  "registryBlock": 0,
-  "vaultBlock": 0,
-  "registryTx": "",
-  "vaultTx": ""
+  "registry": "0xec7517cabefc19c411840b15dc1549bbdf02a31a",
+  "vault": "0x8aa60c82dbe6c57a641bdc342ebb37efc8093b03",
+  "registryBlock": 136025440,
+  "vaultBlock": 136025515,
+  "registryTx": "0x9a1400cc196be8dfa1dc78b6906a13f7a5a97df5e06fee72e8d7a86ce6720f2d",
+  "vaultTx": "0x1b3233b002129dc6f258347da5d29ce7b699604e42c233fb6fe65d95f738727a"
 }

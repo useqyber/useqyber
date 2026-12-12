@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { PageHead } from "@/components/site/PageHead";
+import { deployed } from "@/config/contracts";
 
 export const metadata: Metadata = pageMeta({ path: "/roadmap", title: "Roadmap | useQyber", description: "What useQyber runs today and what is planned: HSS, hardware-module import, XMSS." });
 
@@ -13,7 +14,9 @@ const STAGES = [
       "QyberRegistry: verification in the EVM, per-tree index bitmap, Replay and ReuseAttempt refusals, proof-of-possession registration.",
       "QyberGuardedVault: wallet plus LMS for every payout, 30-day public exit, tree rotation.",
       "Browser key manager and the useqyber CLI with the same encrypted key file and the chain check before every signature.",
-      "Deployment on Robinhood Chain: not deployed yet (the site says so until it is).",
+      deployed()
+        ? "Deployed on Robinhood Chain: both contracts are live, their source is published on the explorer, and the addresses are on the Evidence page."
+        : "Deployment on Robinhood Chain: not deployed yet (the site says so until it is).",
     ],
   },
   {

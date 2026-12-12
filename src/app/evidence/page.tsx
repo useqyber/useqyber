@@ -5,7 +5,7 @@ import { RecentEvents } from "@/components/qyber/Lists";
 import { GasTable } from "@/components/qyber/GasTable";
 import { CHAIN, SOURCE, explorerAddress, explorerTx } from "@/config/brand";
 import { CONTRACTS, deployed } from "@/config/contracts";
-import { CHECKED } from "@/config/evidence";
+import { CHECKED, DEPLOY_RECEIPTS } from "@/config/evidence";
 
 export const metadata: Metadata = pageMeta({ path: "/evidence", title: "Evidence | useQyber", description: "Contract addresses, real transactions and their gas, and the test results behind useQyber's LMS verifier." });
 
@@ -17,7 +17,7 @@ export default function EvidencePage() {
       <section className="band frame py-12">
         <h2 className="h2">Contracts</h2>
         <table className="tbl mt-6">
-          <thead><tr><th className="w-[34%] md:w-[200px]">Contract</th><th>Address</th><th className="w-[26%] md:w-[200px]">Deployed in</th></tr></thead>
+          <thead><tr><th className="w-[27%] md:w-[200px]">Contract</th><th>Address</th><th className="w-[23%] md:w-[180px]">Deployed in</th><th className="w-[20%] md:w-[130px]">Deploy gas</th></tr></thead>
           <tbody>
             {[
               ["QyberRegistry", CONTRACTS.registry, CONTRACTS.registryTx, CONTRACTS.registryBlock],
@@ -27,12 +27,13 @@ export default function EvidencePage() {
                 <td>{n}</td>
                 <td className="mono text-[12.5px]">{live ? <a className="link" href={explorerAddress(String(a))} target="_blank" rel="noreferrer">{String(a)}</a> : "not deployed yet"}</td>
                 <td>{live && tx ? <a className="link" href={explorerTx(String(tx))} target="_blank" rel="noreferrer">block {Number(b).toLocaleString("en-US")}</a> : "—"}</td>
+                <td>{live && DEPLOY_RECEIPTS[String(n)] ? DEPLOY_RECEIPTS[String(n)].gasUsed.toLocaleString("en-US") : "—"}</td>
               </tr>
             ))}
           </tbody>
         </table>
         <p className="small mt-4">
-          Network {CHAIN.name}, chain id {CHAIN.id}. No owner, no admin, no fee, no upgrade in either contract. <code className="ic">npm run verify-deployment</code> compares the code at these addresses with this source tree.
+          Network {CHAIN.name}, chain id {CHAIN.id}. No owner, no admin, no fee, no upgrade in either contract. <code className="ic">npm run verify-deployment</code> compares the code at these addresses with this source tree.{live ? " Deploy gas is read from the two deployment receipts; the account that paid it has no rights in either contract." : ""}
         </p>
       </section>
       <section className="band frame py-12">
