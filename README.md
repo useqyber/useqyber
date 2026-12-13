@@ -116,7 +116,7 @@ The site offers to add it when you connect.
 
 ## Token
 
-$QBER is the useQyber token on Robinhood Chain. Contract address: announced on https://useqyber.xyz at launch. It has no promised value. Token features are a Concept (holders signalling the next roadmap stage), not built.
+$QBER is the useQyber token on Robinhood Chain. Contract address: `0xe46f809a256f1a5e43b7b31271c9283dfe314339` (symbol QBER, 18 decimals, 1,000,000,000 supply), the only address; it is also shown on https://useqyber.xyz/token. useQyber works without it: registering a tree, verifying signatures and the vault need only gas. It has no promised value. Token features are a Concept (holders signalling the next roadmap stage), not built.
 
 ## Deploy your own
 

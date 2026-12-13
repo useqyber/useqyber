@@ -706,6 +706,27 @@ textarea.field {
 .ca .ext {
   color: var(--muted);
 }
+.ca .copy,
+.ca .ext {
+  flex: none;
+}
+/* Header pill (210 px cell): icon-only Copy and tighter gaps so the short address is never cut. */
+.ca:not(.full) {
+  gap: 6px;
+}
+/* Phones: the full address gets its own row under the label and the Copy button. */
+@media (max-width: 520px) {
+  .ca.full {
+    flex-wrap: wrap;
+  }
+  .ca.full .copy {
+    margin-left: auto;
+  }
+  .ca.full .v {
+    order: 3;
+    flex: 1 0 100%;
+  }
+}
 
 /* ---------- footer ---------- */
 .ftr {

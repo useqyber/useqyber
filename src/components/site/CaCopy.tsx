@@ -35,7 +35,7 @@ export function CaBox({ testid = "ca-box", className = "", compact = false }: { 
         {text}
       </span>
       <button type="button" className="copy" onClick={copy} disabled={!live} aria-label={live ? "Copy the contract address" : "No contract address yet"} data-testid={`${testid}-copy`}>
-        {copied ? <CheckIcon size={12} /> : <CopyIcon size={12} />} {live ? (copied ? "Copied" : "Copy") : "TBA"}
+        {copied ? <CheckIcon size={12} /> : <CopyIcon size={12} />} {compact && live ? null : live ? (copied ? "Copied" : "Copy") : "TBA"}
       </button>
       {live ? (
         <a className="ext" href={buyUrl() ?? undefined} target="_blank" rel="noreferrer" aria-label="Open the token on the launchpad">

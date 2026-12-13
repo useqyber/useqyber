@@ -2,8 +2,8 @@
 // To publish the real token contract address, replace the value of CA below. The header pill, the footer, the token page
 // and every explorer link derive from it. Anything that is not a 0x + 40 hex address is treated as "not launched yet".
 
-/** Contract address of $QBER on Robinhood Chain. "TBA" until the token exists. */
-const CA: string = "TBA";
+/** Contract address of $QBER on Robinhood Chain (published by the owner on 13 Dec 2026; on-chain name USEQYBER, symbol QBER). */
+const CA: string = "0xe46f809a256f1a5e43b7b31271c9283dfe314339";
 
 /**
  * True once the domain points at this deployment. While false, the production *.vercel.app host is served as is (kept
@@ -120,7 +120,7 @@ export function chartUrl(address: string): string | null {
 }
 
 /**
- * Where $QBER launches: TBA in public copy. Before the CA is real, the buy button says "At launch".
+ * Where $QBER trades: its Pons launchpad page once BRAND.ca is a real address (null before that).
  * useQyber itself never needs the token: registering a tree and verifying signatures cost only gas.
  */
 export const LAUNCHPAD = {

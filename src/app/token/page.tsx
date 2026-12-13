@@ -3,12 +3,13 @@ import { pageMeta } from "@/lib/seo";
 import { PageHead } from "@/components/site/PageHead";
 import { CaBox } from "@/components/site/CaCopy";
 import { Mark } from "@/components/site/Mark";
-import { BRAND, TOKEN, chartUrl } from "@/config/brand";
+import { BRAND, LAUNCHPAD, TOKEN, buyUrl, chartUrl } from "@/config/brand";
 
 export const metadata: Metadata = pageMeta({ path: "/token", title: `${BRAND.symbol}, the useQyber token | useQyber`, description: `${BRAND.symbol} is the useQyber token on Robinhood Chain. Address: ${TOKEN.isLive ? BRAND.ca : "TBA"}. useQyber does not need it to verify signatures.` });
 
 export default function TokenPage() {
   const chart = chartUrl(BRAND.ca);
+  const buy = buyUrl();
   return (
     <>
       <PageHead kicker="Token" title={`${BRAND.symbol}, the ${BRAND.name} token.`} grey="Not needed to use the product.">
@@ -25,7 +26,12 @@ export default function TokenPage() {
           <p className="small mt-4">
             {TOKEN.isLive ? "This is the only address the team publishes. Check it here before you trade." : "The address is TBA. Until it appears on this page, any token using this name is not ours."} The team does not send direct messages first.
           </p>
-          {chart ? <a className="link mt-3 inline-block" href={chart} target="_blank" rel="noreferrer">Chart on DEXTools</a> : null}
+          {buy || chart ? (
+            <p className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+              {buy ? <a className="link" href={buy} target="_blank" rel="noreferrer" data-testid="token-buy">Open on {LAUNCHPAD.name}</a> : null}
+              {chart ? <a className="link" href={chart} target="_blank" rel="noreferrer" data-testid="token-chart">Chart on DEXTools</a> : null}
+            </p>
+          ) : null}
         </div>
         <div className="prose">
           <h2 className="h3">What runs without it</h2>
